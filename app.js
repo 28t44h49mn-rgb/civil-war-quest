@@ -31,15 +31,25 @@ function practice(){
  }
 }
 function final(){let n=answers.filter(a=>a.ok).length,rank=score>=270?'Хранитель истории':score>=220?'Знаток эпохи':score>=150?'Исследователь':'Начинающий историк';app.innerHTML=top()+`<main class="result final"><p class="eyebrow">МИССИЯ ВЫПОЛНЕНА</p><div class="medal">★</div><h1>${rank}</h1><p>Ты завершил квест «Гражданская война в России».</p><div class="big">${score}<small> / 420 БАЛЛОВ</small></div><p>${n} из 30 правильных ответов</p><div class="grid">${DATA.map((s,i)=>`<div><small>0${i+1}</small><b>${s.title}</b><span>${answers.filter(a=>a.stage===i&&a.ok).length} из 5 верно</span></div>`).join('')}</div><div class="conclusion"><b>Главный вывод</b><p>Гражданская война была сложным многосторонним конфликтом, вызванным политическим расколом, социальными противоречиями и кризисом государственности. Она привела к человеческим потерям, хозяйственной разрухе и формированию новой политической системы.</p></div><button id="again" class="primary">Пройти заново ↻</button></main>`;common();$('#again').onclick=home}
-document.addEventListener('DOMContentLoaded', () => {
-  const startButton = document.querySelector('#start');
-  const resetButton = document.querySelector('#resetTop');
-  const homeButton = document.querySelector('#home');
+const startButton = document.querySelector('#start');
+const resetButton = document.querySelector('#resetTop');
+const homeButton = document.querySelector('#home');
 
-  if (startButton) startButton.addEventListener('click', start);
-  if (resetButton) resetButton.addEventListener('click', home);
-  if (homeButton) homeButton.addEventListener('click', e => {
+if (startButton) {
+  startButton.onclick = function () {
+    try {
+      start();
+    } catch (error) {
+      alert('Ошибка запуска: ' + error.message);
+    }
+  };
+}
+
+if (resetButton) resetButton.onclick = home;
+
+if (homeButton) {
+  homeButton.onclick = function (e) {
     e.preventDefault();
     home();
-  });
-});
+  };
+}
